@@ -55,7 +55,7 @@ The `Apply-Template.ps1` script helps create standardized content folders and me
 
 - Its `$basePath` is configured for a specific Windows computer and must be updated for your own checkout.
 - It expects its source template materials to be available.
-- Its current behavior deletes `images/` directories. Back up your work and verify that this deletion is intended before execution.
+- It recursively deletes directories named `images/` beneath the subject, unit, and chapter paths it processes. This can remove existing image assets; back up your work and verify that the deletion is intended before execution.
 
 Always test scripts on a safe copy before applying structural changes to important content.
 
