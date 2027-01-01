@@ -8,27 +8,32 @@ From the repository root, run the following in PowerShell. It parses every JSON 
 
 ```powershell
 $failed = @()
+$jsonFiles = @(Get-ChildItem -LiteralPath . -Recurse -File -Filter *.json)
 
-Get-ChildItem -Path . -Recurse -File -Filter *.json |
-    ForEach-Object {
-        try {
-            Get-Content -LiteralPath $_.FullName -Raw |
-                ConvertFrom-Json -ErrorAction Stop |
-                Out-Null
-            Write-Host "OK   $($_.FullName)" -ForegroundColor Green
-        }
-        catch {
-            $failed += $_.FullName
-            Write-Host "FAIL $($_.FullName): $($_.Exception.Message)" -ForegroundColor Red
-        }
+if ($jsonFiles.Count -eq 0) {
+    Write-Error "No JSON files were found to validate."
+    exit 1
+}
+
+foreach ($file in $jsonFiles) {
+    try {
+        Get-Content -LiteralPath $file.FullName -Raw |
+            ConvertFrom-Json -ErrorAction Stop |
+            Out-Null
+        Write-Host "OK   $($file.FullName)" -ForegroundColor Green
     }
+    catch {
+        $failed += $file.FullName
+        Write-Host "FAIL $($file.FullName): $($_.Exception.Message)" -ForegroundColor Red
+    }
+}
 
 if ($failed.Count -gt 0) {
     Write-Error "$($failed.Count) JSON file(s) failed validation."
     exit 1
 }
 
-Write-Host "All JSON files passed syntax validation." -ForegroundColor Green
+Write-Host "All $($jsonFiles.Count) JSON file(s) passed syntax validation." -ForegroundColor Green
 ```
 
 This checks JSON syntax only. It does not prove that a file follows ACADIA's metadata schema or that referenced learning resources exist.
@@ -64,6 +69,19 @@ Check that the pull request contains only the intended files. Avoid committing l
 ## 5. Treat automation carefully
 
 Read any content-generation script before running it. Confirm its configured base path and review operations that overwrite or delete files. Test automation on a disposable copy or backup first, and verify the resulting folder structure and metadata before using the generated content.
+
+## 6. Validate file references and directory consistency
+
+JSON parsing confirms that a file is syntactically valid; it does not confirm that its paths point to real repository resources. For each changed JSON or metadata file:
+
+- Identify the path base defined by the relevant content format or consuming application. Resolve relative paths from that base, not automatically from the repository root or the current shell directory.
+- Confirm that every local file or directory reference resolves to an existing target in the repository.
+- Match path spelling and capitalization exactly against the repository tree. This is especially important for deployments and tools running on case-sensitive filesystems.
+- Check that referenced resource files are included in the change or already tracked in the repository, and that links do not point to removed or renamed resources.
+- When moving or renaming a resource, update every affected metadata file, subject/unit/chapter index, and other known reference in the same change.
+- Check that metadata identifiers and descriptive fields agree with the actual subject, unit, chapter, content type, and target resource.
+
+Do not treat a successful JSON syntax check as proof that file references are valid. ACADIA's path conventions and the exact reference base can differ between content formats, so follow the applicable format and existing working examples rather than assuming one universal relative-path rule.
 
 ## Repository naming and path conventions
 
@@ -127,5 +145,5 @@ There is currently a naming mismatch:
 
 Do not create a second directory to work around this mismatch. Until the repository owner approves a correction, use the existing directory name `Pre_Engineering_Courses` when describing the current filesystem, and treat the `index.json` entry as a documentation/index inconsistency that needs to be resolved.
 
-Also note that `Apply-Template.ps1` contains lowercase `freshman` in some generated URL strings, while the repository directory is capitalized as `Freshman`. Generated paths and URLs should be checked against the actual repository paths before being relied upon.
+Also note that `Apply-Template.ps1` builds University output paths using lowercase `freshman` and writes lowercase `freshman` into some generated resource paths, while the repository directory is capitalized as `Freshman`. This can create inconsistent paths on case-sensitive filesystems. Review and correct the script's path casing before relying on its generated University content.
 
