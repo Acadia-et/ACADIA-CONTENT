@@ -68,7 +68,7 @@ Check that the pull request contains only the intended files. Avoid committing l
 
 ## 5. Treat automation carefully
 
-Read any content-generation script before running it. Confirm its configured base path and review operations that overwrite or delete files. Test automation on a disposable copy or backup first, and verify the resulting folder structure and metadata before using the generated content.
+Read any content-generation script before running it. Confirm its configured base path and review operations that overwrite or delete files. In particular, `Apply-Template.ps1` recursively removes directories named `images/` beneath the subject, unit, and chapter paths it processes; this can remove existing image assets. Test automation on a disposable copy or backup first, and verify the resulting folder structure and metadata before using the generated content.
 
 ## 6. Validate file references and directory consistency
 
