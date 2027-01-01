@@ -53,11 +53,13 @@ The `Apply-Template.ps1` script helps create standardized content folders and me
 
 **Important: Review this script before running it.**
 
-- Its `$basePath` is configured for a specific Windows computer and must be updated for your own checkout.
+- Its base path defaults to the directory containing the script; pass `-BasePath` only when targeting a different checkout.
 - It expects its source template materials to be available.
-- It recursively deletes directories named `images/` beneath the subject, unit, and chapter paths it processes. This can remove existing image assets; back up your work and verify that the deletion is intended before execution.
+- Recursive removal of directories named `images/` is disabled by default. It runs only when `-RemoveExistingImageFolders` is explicitly supplied, and can permanently remove existing image assets.
 
-Always test scripts on a safe copy before applying structural changes to important content.
+Always test scripts on a disposable copy before applying structural changes to important content. Never run destructive cleanup against production content.
+
+See [the content validation and maintainer review guide](docs/CONTENT_VALIDATION.md) for contributor checklists, validation commands, and review requirements.
 
 ## Contributing
 
