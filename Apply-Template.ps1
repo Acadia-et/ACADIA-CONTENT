@@ -1,10 +1,19 @@
 # ============================================================================
 # APPLY BIOLOGY GRADE 9 UNIT 1 TEMPLATE TO ALL CURRICULUM & UNIVERSITY
 # Creates standard structure: exam/, flashcard/, past_paper/, quiz/, short_note/, video/
-# Deletes ALL images/ folders
+# Image-folder cleanup is opt-in; existing assets are preserved by default.
 # ============================================================================
 
-$basePath = "C:\Users\firao\Desktop\ACADIA\ACADIA-CONTENT"
+param(
+    [string]$BasePath = $PSScriptRoot,
+    [switch]$RemoveExistingImageFolders
+)
+
+if ([string]::IsNullOrWhiteSpace($BasePath)) {
+    throw "BasePath could not be determined. Run this script from its repository checkout or pass -BasePath."
+}
+
+$basePath = $BasePath
 
 # ============================================================================
 # 1. SOURCE FILES (from Biology Grade 9 Unit 1)
@@ -821,7 +830,7 @@ function Get-UniversityChapterJson {
     {
       "content_type": "short_note",
       "title": "$chapterTitle Notes",
-      "download_url": "https://raw.githubusercontent.com/Acadia-et/ACADIA-CONTENT/main/University/freshman/$semester/$stream/$subject/$chapterFolder/short_note/${chapterId}_notes.pdf",
+      "download_url": "https://raw.githubusercontent.com/Acadia-et/ACADIA-CONTENT/main/University/Freshman/$semester/$stream/$subject/$chapterFolder/short_note/${chapterId}_notes.pdf",
       "file_format": "pdf",
       "file_size_mb": 0.18,
       "free_content": false
@@ -829,28 +838,28 @@ function Get-UniversityChapterJson {
     {
       "content_type": "quiz",
       "title": "$chapterTitle Quick Check",
-      "download_url": "https://raw.githubusercontent.com/Acadia-et/ACADIA-CONTENT/main/University/freshman/$semester/$stream/$subject/$chapterFolder/quiz/quiz.json",
+      "download_url": "https://raw.githubusercontent.com/Acadia-et/ACADIA-CONTENT/main/University/Freshman/$semester/$stream/$subject/$chapterFolder/quiz/quiz.json",
       "file_format": "json",
       "free_content": false
     },
     {
       "content_type": "exam",
       "title": "$chapterTitle Unit Test",
-      "download_url": "https://raw.githubusercontent.com/Acadia-et/ACADIA-CONTENT/main/University/freshman/$semester/$stream/$subject/$chapterFolder/exam/exam.json",
+      "download_url": "https://raw.githubusercontent.com/Acadia-et/ACADIA-CONTENT/main/University/Freshman/$semester/$stream/$subject/$chapterFolder/exam/exam.json",
       "file_format": "json",
       "free_content": false
     },
     {
       "content_type": "video",
       "title": "$chapterTitle Videos",
-      "download_url": "https://raw.githubusercontent.com/Acadia-et/ACADIA-CONTENT/main/University/freshman/$semester/$stream/$subject/$chapterFolder/video/videos.json",
+      "download_url": "https://raw.githubusercontent.com/Acadia-et/ACADIA-CONTENT/main/University/Freshman/$semester/$stream/$subject/$chapterFolder/video/videos.json",
       "file_format": "json",
       "free_content": false
     },
     {
       "content_type": "past_paper",
       "title": "Freshman $subject $chapterTitle Sample Past Paper",
-      "download_url": "https://raw.githubusercontent.com/Acadia-et/ACADIA-CONTENT/main/University/freshman/$semester/$stream/$subject/$chapterFolder/past_paper/past_paper.json",
+      "download_url": "https://raw.githubusercontent.com/Acadia-et/ACADIA-CONTENT/main/University/Freshman/$semester/$stream/$subject/$chapterFolder/past_paper/past_paper.json",
       "file_format": "json",
       "free_content": false
     }
@@ -951,7 +960,11 @@ function Process-Unit {
     }
     
     # Delete images folder
-    $imagesDeleted = Remove-ImageFolders -path $unitPath
+    if ($RemoveExistingImageFolders) {
+        $imagesDeleted = Remove-ImageFolders -path $unitPath
+    } else {
+        $imagesDeleted = 0
+    }
     if ($imagesDeleted -gt 0) {
         Write-Host "      🗑 Deleted $imagesDeleted images folder(s)" -ForegroundColor Red
     }
@@ -1101,7 +1114,11 @@ function Process-Subject {
     }
     
     # Delete any images folders at subject level
-    $imagesDeleted = Remove-ImageFolders -path $subjectFolderPath
+    if ($RemoveExistingImageFolders) {
+        $imagesDeleted = Remove-ImageFolders -path $subjectFolderPath
+    } else {
+        $imagesDeleted = 0
+    }
     if ($imagesDeleted -gt 0) {
         Write-Host "    🗑 Deleted $imagesDeleted images folder(s)" -ForegroundColor Red
     }
@@ -1235,7 +1252,7 @@ function Process-UniversitySubject {
         # Create notes.json
         $notesPath = Join-Path $chapterPath "short_note\notes.json"
         if (-not (Test-Path $notesPath)) {
-            $notesContent = Get-NotesJson -subject $subject -grade "University/freshman/${semester}/${stream}" -unitFolder $chapterFolder -pdfName $pdfName
+            $notesContent = Get-NotesJson -subject $subject -grade "University/Freshman/${semester}/${stream}" -unitFolder $chapterFolder -pdfName $pdfName
             New-FileIfNotExists -path $notesPath -content $notesContent | Out-Null
         }
         
@@ -1262,8 +1279,12 @@ function Process-UniversitySubject {
             }
         }
         
-        # Delete images folder
-        $imagesDeleted = Remove-ImageFolders -path $chapterPath
+        # Optional image-folder cleanup (disabled unless explicitly requested)
+        if ($RemoveExistingImageFolders) {
+            $imagesDeleted = Remove-ImageFolders -path $chapterPath
+        } else {
+            $imagesDeleted = 0
+        }
         if ($imagesDeleted -gt 0) {
             Write-Host "      🗑 Deleted $imagesDeleted images folder(s)" -ForegroundColor Red
         }
@@ -1373,7 +1394,7 @@ Write-Host ""
 # ============================================================================
 
 Write-Host "📁 Processing University - First Semester - Natural Science..." -ForegroundColor Green
-$uniFirstNaturalPath = Join-Path $basePath "University\freshman\First_Semester\Natural_Science"
+$uniFirstNaturalPath = Join-Path $basePath "University\Freshman\First_Semester\Natural_Science"
 New-DirectoryIfNotExists $uniFirstNaturalPath | Out-Null
 
 foreach ($subject in $universityFirstSemesterNatural) {
@@ -1389,7 +1410,7 @@ Write-Host ""
 # ============================================================================
 
 Write-Host "📁 Processing University - First Semester - Social Science..." -ForegroundColor Green
-$uniFirstSocialPath = Join-Path $basePath "University\freshman\First_Semester\Social_Science"
+$uniFirstSocialPath = Join-Path $basePath "University\Freshman\First_Semester\Social_Science"
 New-DirectoryIfNotExists $uniFirstSocialPath | Out-Null
 
 foreach ($subject in $universityFirstSemesterSocial) {
@@ -1405,7 +1426,7 @@ Write-Host ""
 # ============================================================================
 
 Write-Host "📁 Processing University - Second Semester - Other Natural Science..." -ForegroundColor Green
-$uniSecondOtherPath = Join-Path $basePath "University\freshman\Second_Semester\Other_Natural_Science"
+$uniSecondOtherPath = Join-Path $basePath "University\Freshman\Second_Semester\Other_Natural_Science"
 New-DirectoryIfNotExists $uniSecondOtherPath | Out-Null
 
 foreach ($subject in $universitySecondSemesterOther) {
@@ -1421,7 +1442,7 @@ Write-Host ""
 # ============================================================================
 
 Write-Host "📁 Processing University - Second Semester - Pre-Engineering..." -ForegroundColor Green
-$uniSecondPrePath = Join-Path $basePath "University\freshman\Second_Semester\Pre_Engineering_Courses"
+$uniSecondPrePath = Join-Path $basePath "University\Freshman\Second_Semester\Pre_Engineering_Courses"
 New-DirectoryIfNotExists $uniSecondPrePath | Out-Null
 
 foreach ($subject in $universitySecondSemesterPre) {
@@ -1450,7 +1471,7 @@ Write-Host "  ✅ Created exam.json, flashcards.json, past_paper.json, quiz.json
 Write-Host "  ✅ Created notes.json and videos.json" -ForegroundColor White
 Write-Host "  ✅ Copied test.mp4 to each video folder" -ForegroundColor White
 Write-Host "  ✅ Copied unit1_biology_notes.pdf as template for missing PDFs" -ForegroundColor White
-Write-Host "  ✅ Deleted ALL images/ folders" -ForegroundColor White
+Write-Host "  ⚠ Image-folder cleanup was only requested when -RemoveExistingImageFolders was supplied" -ForegroundColor White
 Write-Host ""
 Write-Host "📌 Processed:" -ForegroundColor Cyan
 Write-Host "  ✅ Grade_9 (10 subjects)" -ForegroundColor White
