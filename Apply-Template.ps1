@@ -1279,12 +1279,12 @@ function Process-UniversitySubject {
             }
         }
         
-        # Delete images folder
+        # Optional image-folder cleanup (disabled unless explicitly requested)
         if ($RemoveExistingImageFolders) {
-        $imagesDeleted = Remove-ImageFolders -path $chapterPath
-    } else {
-        $imagesDeleted = 0
-    }
+            $imagesDeleted = Remove-ImageFolders -path $chapterPath
+        } else {
+            $imagesDeleted = 0
+        }
         if ($imagesDeleted -gt 0) {
             Write-Host "      🗑 Deleted $imagesDeleted images folder(s)" -ForegroundColor Red
         }
