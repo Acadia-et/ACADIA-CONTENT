@@ -64,3 +64,68 @@ Check that the pull request contains only the intended files. Avoid committing l
 ## 5. Treat automation carefully
 
 Read any content-generation script before running it. Confirm its configured base path and review operations that overwrite or delete files. Test automation on a disposable copy or backup first, and verify the resulting folder structure and metadata before using the generated content.
+
+## Repository naming and path conventions
+
+Use the existing directory names and capitalization exactly as they appear in the repository. Git paths are case-sensitive on many systems, so avoid changing capitalization or spelling when adding content or referencing files.
+
+### Academic directory structure
+
+High-school content is organized by grade:
+
+- `Grade_9/`
+- `Grade_10/`
+- `Grade_11/Natural_Science/`
+- `Grade_11/Social_Science/`
+- `Grade_12/Natural_Science/`
+- `Grade_12/Social_Science/`
+
+Grades 9 and 10 use subject directories directly under the grade directory. Grades 11 and 12 separate subjects into `Natural_Science` and `Social_Science`.
+
+University freshman content uses the following directory structure:
+
+- `University/Freshman/First_Semester/Natural_Science/`
+- `University/Freshman/First_Semester/Social_Science/`
+- `University/Freshman/Second_Semester/Other_Natural_Science/`
+- `University/Freshman/Second_Semester/Pre_Engineering_Courses/`
+
+Preserve the capitalization of `University`, `Freshman`, `First_Semester`, `Second_Semester`, `Natural_Science`, `Social_Science`, `Other_Natural_Science`, and `Pre_Engineering_Courses`.
+
+### Subject, unit, chapter, and content directories
+
+Follow the existing hierarchy beneath each academic stream:
+
+`grade-or-semester/stream/subject/unit-or-chapter/content-type/`
+
+The exact depth and whether a level is called a unit or chapter depend on the academic section. Follow nearby existing examples rather than introducing a new structure.
+
+Content-type directory names currently used by the repository include:
+
+- `exam/`
+- `flashcard/`
+- `past_paper/`
+- `quiz/`
+- `short_note/`
+- `video/`
+
+Keep filenames and relative paths consistent with the references in the corresponding JSON files.
+
+### Metadata conventions
+
+The repository uses `metadata.json` at applicable subject, unit, chapter, and content levels. Place metadata at the level it describes, and make sure its subject, unit, chapter, and resource details agree with the actual directory and files.
+
+The root-level `metadata/` directory contains shared metadata files, such as `subjects.json` and `entrance.json`. These shared files are distinct from the `metadata.json` files stored within academic content directories.
+
+`index.json` describes the repository hierarchy and metadata format. `version.json` records repository version information and supported content types. Keep these files consistent with the actual directory structure and supported content.
+
+### Known path inconsistency: Pre_Engineering
+
+There is currently a naming mismatch:
+
+- The actual directory is `University/Freshman/Second_Semester/Pre_Engineering_Courses/`.
+- `index.json` currently refers to `University/Freshman/Second_Semester/Pre_Engineering`.
+
+Do not create a second directory to work around this mismatch. Until the repository owner approves a correction, use the existing directory name `Pre_Engineering_Courses` when describing the current filesystem, and treat the `index.json` entry as a documentation/index inconsistency that needs to be resolved.
+
+Also note that `Apply-Template.ps1` contains lowercase `freshman` in some generated URL strings, while the repository directory is capitalized as `Freshman`. Generated paths and URLs should be checked against the actual repository paths before being relied upon.
+
