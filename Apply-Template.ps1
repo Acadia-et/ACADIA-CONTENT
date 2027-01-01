@@ -1394,7 +1394,7 @@ Write-Host ""
 # ============================================================================
 
 Write-Host "📁 Processing University - First Semester - Natural Science..." -ForegroundColor Green
-$uniFirstNaturalPath = Join-Path $basePath "University\freshman\First_Semester\Natural_Science"
+$uniFirstNaturalPath = Join-Path $basePath "University\Freshman\First_Semester\Natural_Science"
 New-DirectoryIfNotExists $uniFirstNaturalPath | Out-Null
 
 foreach ($subject in $universityFirstSemesterNatural) {
@@ -1410,7 +1410,7 @@ Write-Host ""
 # ============================================================================
 
 Write-Host "📁 Processing University - First Semester - Social Science..." -ForegroundColor Green
-$uniFirstSocialPath = Join-Path $basePath "University\freshman\First_Semester\Social_Science"
+$uniFirstSocialPath = Join-Path $basePath "University\Freshman\First_Semester\Social_Science"
 New-DirectoryIfNotExists $uniFirstSocialPath | Out-Null
 
 foreach ($subject in $universityFirstSemesterSocial) {
@@ -1426,7 +1426,7 @@ Write-Host ""
 # ============================================================================
 
 Write-Host "📁 Processing University - Second Semester - Other Natural Science..." -ForegroundColor Green
-$uniSecondOtherPath = Join-Path $basePath "University\freshman\Second_Semester\Other_Natural_Science"
+$uniSecondOtherPath = Join-Path $basePath "University\Freshman\Second_Semester\Other_Natural_Science"
 New-DirectoryIfNotExists $uniSecondOtherPath | Out-Null
 
 foreach ($subject in $universitySecondSemesterOther) {
@@ -1442,7 +1442,7 @@ Write-Host ""
 # ============================================================================
 
 Write-Host "📁 Processing University - Second Semester - Pre-Engineering..." -ForegroundColor Green
-$uniSecondPrePath = Join-Path $basePath "University\freshman\Second_Semester\Pre_Engineering_Courses"
+$uniSecondPrePath = Join-Path $basePath "University\Freshman\Second_Semester\Pre_Engineering_Courses"
 New-DirectoryIfNotExists $uniSecondPrePath | Out-Null
 
 foreach ($subject in $universitySecondSemesterPre) {
