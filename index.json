@@ -21,7 +21,7 @@
           "social_science": "University/Freshman/First_Semester/Social_Science"
         },
         "semester_2": {
-          "pre_engineering": "University/Freshman/Second_Semester/Pre_Engineering",
+          "pre_engineering": "University/Freshman/Second_Semester/Pre_Engineering_Courses",
           "other_natural": "University/Freshman/Second_Semester/Other_Natural_Science"
         }
       }
@@ -35,6 +35,13 @@
   },
   "content_discovery": {
     "method": "folder_hierarchy",
-    "content_types": ["exam", "flashcard", "past_paper", "quiz", "short_note", "video"]
+    "content_types": [
+      "exam",
+      "flashcard",
+      "past_paper",
+      "quiz",
+      "short_note",
+      "video"
+    ]
   }
 }
